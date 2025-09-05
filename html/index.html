@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Virtual - Libros</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>📚 Biblioteca Virtual - Libros</h1>
+  </header>
+
+  <main>
+    <section class="actions">
+      <input id="searchInput" type="text" placeholder="Buscar por título, autor o ISBN" />
+      <button id="searchBtn">Buscar</button>
+      <button id="reloadBtn">Recargar</button>
+    </section>
+
+    <section class="form-section">
+      <h2 id="formTitle">Crear libro</h2>
+      <form id="bookForm">
+        <input type="hidden" id="bookId" />
+        <div class="row">
+          <label>Título</label>
+          <input id="titulo" required />
+        </div>
+        <div class="row">
+          <label>Autor</label>
+          <input id="autor" required />
+        </div>
+        <div class="row">
+          <label>ISBN</label>
+          <input id="isbn" required />
+        </div>
+        <div class="row">
+          <label>Descripción</label>
+          <textarea id="descripcion"></textarea>
+        </div>
+        <div class="row">
+          <label>Año publicación</label>
+          <input id="anio_publicacion" type="number" />
+        </div>
+        <div class="row">
+          <label>Género</label>
+          <input id="genero" />
+        </div>
+        <div class="row">
+          <label>Copias</label>
+          <input id="copias_disponibles" type="number" min="0" value="1" />
+        </div>
+        <div class="row buttons">
+          <button type="submit" id="saveBtn">Guardar</button>
+          <button type="button" id="resetBtn">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="table-section">
+      <h2>Listado</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>ISBN</th>
+            <th>Género</th>
+            <th>Copias</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="booksTbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <small>Biblioteca Virtual · Frontend simple (HTML/JS/CSS)</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
